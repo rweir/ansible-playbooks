@@ -35,5 +35,7 @@
     vm_proxy_https: "http://vmstorage-proxy-server:3128"
   tasks:
     - name: "Include vmstorage"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vmstorage"

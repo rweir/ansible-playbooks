@@ -33,7 +33,7 @@
       https_proxy: "{{ vm_proxy_https }}"
     ansible.builtin.unarchive:
       src: "{{ vmselect_download_url }}"
-      dest: /tmp
+      dest: "{{ vm_install_tmp_dir }}"
       remote_src: yes
     delegate_to: localhost
     become: no
@@ -45,7 +45,7 @@
   - name: Copy vmselect binary to target host
     notify: Restart vmselect service
     ansible.builtin.copy:
-      src: /tmp/vmselect-prod
+      src: "{{ vm_install_tmp_dir }}/vmselect-prod"
       dest: "{{ vmselect_bin_dir }}/vmselect-prod"
       mode: "0751"
       owner: root
@@ -60,7 +60,7 @@
     delegate_to: localhost
     become: no
     ansible.builtin.file:
-      path: /tmp/vmselect-prod
+      path: "{{ vm_install_tmp_dir }}/vmselect-prod"
       state: absent
     when:
     - not ansible_check_mode
@@ -74,7 +74,7 @@
       https_proxy: "{{ vm_proxy_https }}"
     ansible.builtin.unarchive:
       src: "{{ vmselect_download_url }}"
-      dest: /tmp
+      dest: "{{ vm_install_tmp_dir }}"
       remote_src: yes
       extra_opts:
       - --no-same-owner
@@ -86,7 +86,7 @@
   - name: Replace vmselect binary at target dir # noqa: no-changed-when
     notify: Restart vmselect service
     ansible.builtin.copy:
-      src: /tmp/vmselect-prod
+      src: "{{ vm_install_tmp_dir }}/vmselect-prod"
       dest: "{{ vmselect_bin_dir }}/vmselect-prod"
       mode: "0751"
       owner: root
@@ -100,7 +100,7 @@
   always:
   - name: Clear download file
     ansible.builtin.file:
-      path: /tmp/vmselect-prod
+      path: "{{ vm_install_tmp_dir }}/vmselect-prod"
       state: absent
     when:
     - not ansible_check_mode

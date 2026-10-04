@@ -33,7 +33,7 @@
       https_proxy: "{{ vm_proxy_https }}"
     ansible.builtin.unarchive:
       src: "{{ vlagent_download_url }}"
-      dest: /tmp
+      dest: "{{ vm_install_tmp_dir }}"
       remote_src: yes
     delegate_to: localhost
     become: no
@@ -45,7 +45,7 @@
   - name: Copy vlagent binary to target host
     notify: Restart VLagent service
     ansible.builtin.copy:
-      src: /tmp/vlagent-prod
+      src: "{{ vm_install_tmp_dir }}/vlagent-prod"
       dest: "{{ vlagent_bin_dir }}/vlagent-prod"
       mode: "0751"
       owner: root
@@ -60,7 +60,7 @@
     become: no
     delegate_to: localhost
     ansible.builtin.file:
-      path: "/tmp/vlagent-prod"
+      path: "{{ vm_install_tmp_dir }}/vlagent-prod"
       state: absent
     when:
     - not ansible_check_mode
@@ -74,7 +74,7 @@
       https_proxy: "{{ vm_proxy_https }}"
     ansible.builtin.unarchive:
       src: "{{ vlagent_download_url }}"
-      dest: /tmp
+      dest: "{{ vm_install_tmp_dir }}"
       remote_src: yes
       extra_opts:
       - --no-same-owner
@@ -86,7 +86,7 @@
   - name: Replace vlagent binary at target dir
     notify: Restart VLagent service
     ansible.builtin.copy:
-      src: /tmp/vlagent-prod
+      src: "{{ vm_install_tmp_dir }}/vlagent-prod"
       dest: "{{ vlagent_bin_dir }}/vlagent-prod"
       mode: "0751"
       owner: root
@@ -100,7 +100,7 @@
   always:
   - name: Clear download file
     ansible.builtin.file:
-      path: "/tmp/vlagent-prod"
+      path: "{{ vm_install_tmp_dir }}/vlagent-prod"
       state: absent
     when:
     - not ansible_check_mode

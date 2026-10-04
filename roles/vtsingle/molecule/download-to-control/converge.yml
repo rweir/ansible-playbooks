@@ -6,5 +6,7 @@
     vtsingle_install_download_to_control: true
   tasks:
     - name: "Include vtsingle"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vtsingle"

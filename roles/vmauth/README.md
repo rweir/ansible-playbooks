@@ -28,6 +28,7 @@ The following table lists the configurable parameters of the roles and their def
 | vmauth_auth_config                 | vmauth authentication config.                                                                                              | See [defaults.yml](./defaults/main.yml)                                                            |
 | vmauth_install_download_to_control | Whether use control or remote host to download installation archive                                                        | `false`                                                                                             |
 | vmauth_systemd_protect_home        | Configure Systemd home protection. See See https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectHome= | `"yes"`                                                                                            |
+| vm_install_tmp_dir | Existing directory for extracting installation archives on the downloading host (controller or target). | `/tmp` |
 | vm_proxy_http                      | Sets environment for downloading archive                                                                                   | `""`                                                                                               |
 | vm_proxy_https                     | Sets environment for downloading archive                                                                                   | `""`                                                                                               |
 

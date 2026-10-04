@@ -43,7 +43,7 @@
         state: directory
         mode: "0755"
       loop:
-        - /tmp/vt-single/
+        - "{{ vm_install_tmp_dir }}/vt-single/"
       when:
         - not ansible_check_mode
         - not vtsingle_is_installed.stat.exists or
@@ -55,7 +55,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vtsingle_download_url }}"
-        dest: /tmp/vt-single/
+        dest: "{{ vm_install_tmp_dir }}/vt-single/"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -70,7 +70,7 @@
 
     - name: Upload VictoriaTraces release binary # noqa: no-handler
       ansible.builtin.copy:
-        src: /tmp/vt-single/victoria-traces-prod
+        src: "{{ vm_install_tmp_dir }}/vt-single/victoria-traces-prod"
         dest: "{{ vtsingle_bin_dir }}/victoria-traces-prod"
         mode: "0751"
         owner: root
@@ -86,7 +86,7 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/vt-single/
+        - "{{ vm_install_tmp_dir }}/vt-single/"
       when:
         - not ansible_check_mode
 
@@ -99,7 +99,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vtsingle_download_url }}"
-        dest: /tmp
+        dest: "{{ vm_install_tmp_dir }}"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -111,7 +111,7 @@
     - name: Replace VictoriaTraces binary at target dir
       notify: Restart VictoriaTraces service
       ansible.builtin.copy:
-        src: /tmp/victoria-traces-prod
+        src: "{{ vm_install_tmp_dir }}/victoria-traces-prod"
         dest: "{{ vtsingle_bin_dir }}/victoria-traces-prod"
         mode: "0751"
         owner: root
@@ -128,7 +128,7 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/victoria-traces-prod
+        - "{{ vm_install_tmp_dir }}/victoria-traces-prod"
       when:
         - not ansible_check_mode
 

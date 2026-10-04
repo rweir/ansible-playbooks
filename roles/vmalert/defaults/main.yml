@@ -48,6 +48,9 @@ vmalert_rules: "{{ vic_vm_alert_rules | default(_vmalert_rules_default) }}"
 # Download behavior
 vmalert_install_download_to_control: "{{ vic_vm_alert_install_download_to_control | default(false) }}"
 
+# Installation staging directory on the host that downloads the archive.
+vm_install_tmp_dir: "/tmp"
+
 # Proxy environment for downloads
 vm_proxy_http: ""
 vm_proxy_https: ""

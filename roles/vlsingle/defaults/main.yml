@@ -29,6 +29,9 @@ vlsingle_service_envflag_file: "{{ victorialogs_service_envflag_file | default('
 # Download behavior
 vlsingle_install_download_to_control: "{{ victorialogs_install_download_to_control | default(false) }}"
 
+# Installation staging directory on the host that downloads the archive.
+vm_install_tmp_dir: "/tmp"
+
 # Proxy environment for downloads
 vm_proxy_http: ""
 vm_proxy_https: ""

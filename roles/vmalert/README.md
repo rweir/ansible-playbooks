@@ -30,6 +30,7 @@ Installs `vmalert` as binary running with systemd
 | vmalert_rules                      | Rules                                                       | see [defaults.yml](./defaults/main.yml)                                                                                              |
 | vmalert_service_name               | Service name that will be created by systemd or init        | see [defaults.yml](./defaults/main.yml)                                                                                              |
 | vmalert_install_download_to_control | Whether use control or remote host to download archive     | `false`                                                                                                                              |
+| vm_install_tmp_dir | Existing directory for extracting installation archives on the downloading host (controller or target). | `/tmp` |
 | vm_proxy_http                      | Sets environment for downloading archive                    | `""`                                                                                                                                |
 | vm_proxy_https                     | Sets environment for downloading archive                    | `""`                                                                                                                                |
 

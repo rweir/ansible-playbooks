@@ -6,5 +6,7 @@
     vmstorage_install_download_to_control: true
   tasks:
     - name: "Include vmstorage"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vmstorage"

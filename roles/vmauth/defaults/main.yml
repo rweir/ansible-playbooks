@@ -31,6 +31,9 @@ vmauth_auth_config: |-
 
 vmauth_install_download_to_control: false
 
+# Installation staging directory on the host that downloads the archive.
+vm_install_tmp_dir: "/tmp"
+
 vm_proxy_http: ""
 vm_proxy_https: ""
 

@@ -33,6 +33,7 @@ The following table lists the configurable parameters of the roles and their def
 | vmagent_exec_start_post             | Post start hook for systemd unit.                                                                                         | `""`                                                                                                  |
 | vmagent_exec_stop                   | Stop command for systemd unit.                                                                                            | `""`                                                                                                  |
 | vmagent_systemd_protect_home        | Configure Systemd home protection. See See https://www.freedesktop.org/software/systemd/man/systemd.exec.html#ProtectHome= | `"yes"`                                                                                               |
+| vm_install_tmp_dir | Existing directory for extracting installation archives on the downloading host (controller or target). | `/tmp` |
 | vm_proxy_http                       | Sets environment for downloading archive                                                                                   | `""`                                                                                                  |
 | vm_proxy_https                      | Sets environment for downloading archive                                                                                   | `""`                                                                                                  |
 

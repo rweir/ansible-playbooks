@@ -43,7 +43,7 @@
         state: directory
         mode: "0755"
       loop:
-        - /tmp/vl-single/
+        - "{{ vm_install_tmp_dir }}/vl-single/"
       when:
         - not ansible_check_mode
         - not vlsingle_is_installed.stat.exists or
@@ -55,7 +55,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vlsingle_download_url }}"
-        dest: /tmp/vl-single/
+        dest: "{{ vm_install_tmp_dir }}/vl-single/"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -71,7 +71,7 @@
     - name: Upload VictoriaLogs release binary # noqa: no-handler
       notify: Restart VictoriaLogs service
       ansible.builtin.copy:
-        src: /tmp/vl-single/victoria-logs-prod
+        src: "{{ vm_install_tmp_dir }}/vl-single/victoria-logs-prod"
         dest: "{{ vlsingle_bin_dir }}/victoria-logs-prod"
         mode: "0751"
         owner: root
@@ -87,7 +87,7 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/vl-single/
+        - "{{ vm_install_tmp_dir }}/vl-single/"
       when:
         - not ansible_check_mode
 
@@ -100,7 +100,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vlsingle_download_url }}"
-        dest: /tmp
+        dest: "{{ vm_install_tmp_dir }}"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -112,7 +112,7 @@
     - name: Replace VictoriaLogs binary at target dir
       notify: Restart VictoriaLogs service
       ansible.builtin.copy:
-        src: /tmp/victoria-logs-prod
+        src: "{{ vm_install_tmp_dir }}/victoria-logs-prod"
         dest: "{{ vlsingle_bin_dir }}/victoria-logs-prod"
         mode: "0751"
         owner: root
@@ -129,7 +129,7 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/victoria-logs-prod
+        - "{{ vm_install_tmp_dir }}/victoria-logs-prod"
       when:
         - not ansible_check_mode
 

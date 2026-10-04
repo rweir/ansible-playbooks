@@ -7,6 +7,7 @@
   tasks:
     - name: "Include vmagent"
       vars:
+        vm_install_tmp_dir: /var/tmp
         vmagent_service_args:
           "remoteWrite.url":
             - "http://url1/api/v1/write"

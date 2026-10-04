@@ -7,6 +7,7 @@
   tasks:
     - name: "Include vlagent"
       vars:
+        vm_install_tmp_dir: /var/tmp
         vlagent_service_args:
           "remoteWrite.url":
             - "http://url1/internal/insert"

@@ -35,5 +35,7 @@
     vm_proxy_https: "http://vtsingle-proxy-server:3128"
   tasks:
     - name: "Include vtsingle"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vtsingle"

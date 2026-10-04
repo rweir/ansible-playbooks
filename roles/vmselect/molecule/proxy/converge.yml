@@ -35,5 +35,7 @@
     vm_proxy_https: "http://vmselect-proxy-server:3128"
   tasks:
     - name: "Include vmselect"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vmselect"

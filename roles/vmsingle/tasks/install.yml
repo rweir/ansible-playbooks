@@ -43,8 +43,8 @@
         state: directory
         mode: "0755"
       loop:
-        - /tmp/vic-single/
-        - /tmp/vic-utils/
+        - "{{ vm_install_tmp_dir }}/vic-single/"
+        - "{{ vm_install_tmp_dir }}/vic-utils/"
       when:
         - not ansible_check_mode
         - not vmsingle_is_installed.stat.exists or
@@ -56,7 +56,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vmsingle_download_url }}"
-        dest: /tmp/vic-single/
+        dest: "{{ vm_install_tmp_dir }}/vic-single/"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -70,7 +70,7 @@
 
     - name: Upload VictoriaMetrics release binary # noqa: no-handler
       ansible.builtin.copy:
-        src: /tmp/vic-single/victoria-metrics-prod
+        src: "{{ vm_install_tmp_dir }}/vic-single/victoria-metrics-prod"
         dest: "{{ vmsingle_bin_dir }}/victoria-metrics-prod"
         mode: "0751"
         owner: root
@@ -86,7 +86,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vmsingle_utils_download_url }}"
-        dest: /tmp/vic-utils/
+        dest: "{{ vm_install_tmp_dir }}/vic-utils/"
         remote_src: yes
       delegate_to: localhost
       when:
@@ -94,7 +94,7 @@
 
     - name: Upload VictoriaMetrics utils release binaries # noqa: no-handler
       ansible.builtin.copy:
-        src: "/tmp/vic-utils/{{ item }}"
+        src: "{{ vm_install_tmp_dir }}/vic-utils/{{ item }}"
         dest: "{{ vmsingle_bin_dir }}/{{ item }}"
         mode: "0751"
         owner: root
@@ -116,8 +116,8 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/vic-single/
-        - /tmp/vic-utils/
+        - "{{ vm_install_tmp_dir }}/vic-single/"
+        - "{{ vm_install_tmp_dir }}/vic-utils/"
       when:
         - not ansible_check_mode
 
@@ -130,8 +130,8 @@
         state: directory
         mode: "0755"
       loop:
-        - /tmp/vic-single/
-        - /tmp/vic-utils/
+        - "{{ vm_install_tmp_dir }}/vic-single/"
+        - "{{ vm_install_tmp_dir }}/vic-utils/"
       when:
         - not ansible_check_mode
         - not vmsingle_is_installed.stat.exists or
@@ -143,7 +143,7 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vmsingle_download_url }}"
-        dest: /tmp/vic-single/
+        dest: "{{ vm_install_tmp_dir }}/vic-single/"
         remote_src: yes
         extra_opts:
           - --no-same-owner
@@ -156,7 +156,7 @@
     - name: Replace VictoriaMetrics binary at target dir # noqa: no-handler
       notify: Restart VictoriaMetrics service
       ansible.builtin.copy:
-        src: /tmp/vic-single/victoria-metrics-prod
+        src: "{{ vm_install_tmp_dir }}/vic-single/victoria-metrics-prod"
         dest: "{{ vmsingle_bin_dir }}/victoria-metrics-prod"
         mode: "0751"
         owner: root
@@ -171,14 +171,14 @@
         https_proxy: "{{ vm_proxy_https }}"
       ansible.builtin.unarchive:
         src: "{{ vmsingle_utils_download_url }}"
-        dest: /tmp/vic-utils/
+        dest: "{{ vm_install_tmp_dir }}/vic-utils/"
         remote_src: yes
       when:
         - archive_downloaded is changed
 
     - name: Replace VictoriaMetrics utils binaries at target dir # noqa: no-handler
       ansible.builtin.copy:
-        src: "/tmp/vic-utils/{{ item }}"
+        src: "{{ vm_install_tmp_dir }}/vic-utils/{{ item }}"
         dest: "{{ vmsingle_bin_dir }}/{{ item }}"
         mode: "0751"
         owner: root
@@ -199,8 +199,8 @@
         path: "{{ item }}"
         state: absent
       loop:
-        - /tmp/vic-single/
-        - /tmp/vic-utils/
+        - "{{ vm_install_tmp_dir }}/vic-single/"
+        - "{{ vm_install_tmp_dir }}/vic-utils/"
       when:
         - not ansible_check_mode
 

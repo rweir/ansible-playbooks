@@ -52,6 +52,27 @@ Install collection:
 ansible-galaxy collection install victoriametrics.cluster
 ```
 
+## Installation temporary directory
+
+All roles use `vm_install_tmp_dir` to extract installation archives. The default
+is `/tmp`. To use disk-backed storage when `/tmp` is a memory-backed filesystem,
+set it in inventory or play variables:
+
+```yaml
+vm_install_tmp_dir: /var/tmp
+```
+
+The directory must already exist and be writable by the user performing the
+installation. With a role's `*_install_download_to_control` option enabled,
+it is a path on the Ansible controller, where extraction runs without privilege
+escalation. Otherwise it is a path on the target host. Copy and cleanup tasks
+use the same directory.
+
+This setting is explicit rather than inherited from the controller's `TMPDIR`,
+because that path may not exist on the target host. It controls installation
+staging only; Ansible's own temporary files and service data directories have
+separate settings.
+
 ## Contents
 
 Collection includes the following roles:

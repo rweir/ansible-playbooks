@@ -9,5 +9,7 @@
       storageDataPath: "{{ vmsingle_data_dir }}"
   tasks:
     - name: "Include vmsingle"
+      vars:
+        vm_install_tmp_dir: /var/tmp
       ansible.builtin.include_role:
         name: "vmsingle"
